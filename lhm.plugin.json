@@ -1,0 +1,755 @@
+{
+  "author": "benthepythondev",
+  "authorUrl": "https://github.com/benthepythondev00",
+  "cloudEndpoint": "https://business-open-data-crypto.mcpize.run/mcp",
+  "description": "19 read-only tools: government open data, Binance and Bitstamp tickers, Crypto Fear & Greed, Bitcoin stats, Bank of Canada FX, startups and SourceForge software. Hosted remote MCP on MCPize: $0.01 x402/call, Free 50/mo, Pro $9/1,234, Business $29/3,977.",
+  "homepage": "https://mcpize.com/mcp/business-open-data-crypto",
+  "icon": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-NUSm4nn7IabvVFKwp-6DyjcuarkV-arcgis-hub-datasets-scraper.png",
+  "identifier": "benthepythondev00-business-open-data-crypto",
+  "name": "Business Data: Open Data, Crypto & Startups",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "open data",
+    "crypto",
+    "bitcoin",
+    "business data",
+    "sourceforge"
+  ],
+  "tools": [
+    {
+      "name": "get_crypto_fear_greed_now",
+      "description": "Current Crypto Fear & Greed Index from Alternative.me (credit Alternative.me; every row carries it in\n`source`), one newest record and no parameters. Fields, exactly as the actor returns them: `value` (string,\n0-100), `value_classification` (Extreme Fear to Extreme Greed), `timestamp` (Unix seconds, string),\n`time_until_update` (seconds until the next daily update, string), `source` (\"Alternative.me FNG\") and\n`scraped_at` (ISO timestamp of this call).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_crypto_fear_greed_history",
+      "description": "Daily Crypto Fear & Greed Index history from Alternative.me (credit Alternative.me; every row carries it\nin `source`), newest first, for the last `days` days: 1-50, default 30 (`days` maps to the actor's\n`maxResults`, capped at 50). Each record has exactly these fields: `value` (string, 0-100),\n`value_classification` (Extreme Fear to Extreme Greed), `timestamp` (Unix seconds, string),\n`time_until_update` (seconds until the next daily update, string; null on past days, set only on the newest\nrecord), `source` (\"Alternative.me FNG\") and `scraped_at` (ISO timestamp of this call).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "default": 30,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_binance_ticker",
+      "description": "Binance 24-hour spot ticker for one symbol (BTCUSDT, ETHUSDT, SOLUSDT, ...): last price, bid, ask, open,\nhigh, low, price change and percent, volume, quote volume and trade count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "default": "BTCUSDT",
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_bitstamp_ticker",
+      "description": "Bitstamp ticker for one market pair (btcusd, ethusd, btceur, ...): open, high, low, last, volume, VWAP, bid,\nask and 24-hour change.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pair": {
+            "default": "btcusd",
+            "type": "string"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_bitcoin_network_stats",
+      "description": "Bitcoin network statistics from Blockchain.com: market price in USD, hash rate, difficulty, transactions and\nblocks mined in the last 24 hours, minutes between blocks, estimated transaction volume, trade volume, next retarget.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_blockchair_bitcoin_stats",
+      "description": "Bitcoin chain statistics from Blockchair: blocks, transactions, outputs, circulation, 24-hour blocks,\ntransactions, volume and fees, mempool transactions and size, market price and market cap in USD, 24-hour hash rate.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_bitcoin_chain_tip",
+      "description": "Bitcoin main chain state from BlockCypher: height, latest block hash and time, previous hash, peer count,\nunconfirmed transaction count and fee estimates (high, medium, low per kB).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_latest_bitcoin_blocks",
+      "description": "The most recent Bitcoin blocks from Blockstream (up to 10 per call), newest first: id, height, timestamp,\ntransaction count, size, weight, bits, nonce, merkle root and previous block hash.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "max_results": {
+            "default": 10,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "get_bank_of_canada_series",
+      "description": "Latest observations of a Bank of Canada Valet series: date, value and series label. Series codes include\nexchange rates such as FXUSDCAD, FXEURCAD, FXGBPCAD, FXJPYCAD, FXCNYCAD (CAD per unit of the foreign currency).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "series_code": {
+            "default": "FXUSDCAD",
+            "type": "string"
+          },
+          "observations": {
+            "default": 10,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "search_arcgis_hub_datasets",
+      "description": "Search ArcGIS Hub, the open GIS data catalogue of thousands of cities, counties and agencies: dataset id, name,\ndescription, owner, organization, created and modified dates, tags, type, access, license and link.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "default": "climate",
+            "type": "string"
+          },
+          "max_results": {
+            "default": 10,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "search_australia_open_data",
+      "description": "Search data.gov.au, Australia's government data catalogue, by keywords: dataset title, publisher, license,\ndates, tags and resource links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "default": "climate",
+            "type": "string"
+          },
+          "max_results": {
+            "default": 10,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "list_australia_data_gov_packages",
+      "description": "Dataset packages of data.gov.au, Australia's national data portal: id, name, title, organization, tags and resources with formats and\ndownload links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "max_results": {
+            "default": 10,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "list_austin_datasets",
+      "description": "Datasets of the City of Austin (Texas) open-data portal: id, name, description, type, owner, category and\ndates. title_filter keeps only datasets whose name contains the text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title_filter": {
+            "default": "",
+            "type": "string"
+          },
+          "max_results": {
+            "default": 10,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "list_buffalo_datasets",
+      "description": "Datasets of the City of Buffalo (New York) open-data portal: id, name, description, type, owner, category and\ndates. title_filter keeps only datasets whose name contains the text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title_filter": {
+            "default": "",
+            "type": "string"
+          },
+          "max_results": {
+            "default": 10,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "list_berlin_datasets",
+      "description": "Dataset packages of daten.berlin.de, Berlin's open-data portal: id, name, title, organization, tags, groups\nand resources. title_filter keeps only datasets whose title or name contains the text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title_filter": {
+            "default": "",
+            "type": "string"
+          },
+          "max_results": {
+            "default": 10,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "list_brussels_datasets",
+      "description": "Datasets of opendata.brussels.be, the City of Brussels open-data portal: dataset id, title, description,\nvisibility and whether it has records. title_filter keeps only datasets whose title contains the text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title_filter": {
+            "default": "",
+            "type": "string"
+          },
+          "max_results": {
+            "default": 10,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "list_betalist_startups",
+      "description": "New startups from BetaList: name, BetaList link and card description. page_urls: up to 3 BetaList pages\n(home page, a topic such as https://betalist.com/topics/ai, or a search); the home page by default.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page_urls": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "max_results": {
+            "default": 25,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "list_betapage_products",
+      "description": "New products from BetaPage (now PitchWall): title, directory link and card description. page_urls: up to 3\nBetaPage or PitchWall pages; the home page by default.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page_urls": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "max_results": {
+            "default": 25,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    },
+    {
+      "name": "search_sourceforge_software",
+      "description": "Software listings from SourceForge's B2B software directory and open-source project directory: software title,\nvendor, category, rating, review count, product URL and description. page_urls: up to 3 SourceForge directory,\ncategory, search or product pages (https://sourceforge.net/software/ by default); max_results: 1-50 rows in total\n(default 25). Each record has exactly these fields: source, kind, index, title, vendor, category, rating,\nreviewCount, url, description, input_url and source_url.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page_urls": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "max_results": {
+            "default": 25,
+            "type": "integer"
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "description": "Generic wrapper for non-object return types.",
+        "x-fastmcp-wrap-result": true
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "_meta": {
+        "_fastmcp": {
+          "tags": []
+        }
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

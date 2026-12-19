@@ -1,0 +1,20 @@
+{
+  "name": "business-open-data-crypto",
+  "displayName": "Business Data: Open Data, Crypto & Startups",
+  "version": "1.0.0",
+  "description": "19 read-only tools: government open data, Binance and Bitstamp tickers, Crypto Fear & Greed, Bitcoin stats, Bank of Canada FX, startups and SourceForge software. Hosted remote MCP on MCPize: $0.01 x402/call, Free 50/mo, Pro $9/1,234, Business $29/3,977.",
+  "homepage": "https://mcpize.com/mcp/business-open-data-crypto",
+  "repository": "https://github.com/benthepythondev00/business-open-data-crypto",
+  "author": {
+    "name": "benthepythondev",
+    "url": "https://github.com/benthepythondev00"
+  },
+  "keywords": [
+    "open data",
+    "crypto",
+    "bitcoin",
+    "business data",
+    "sourceforge",
+    "remote mcp"
+  ]
+}
