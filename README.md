@@ -1,6 +1,6 @@
 # Business Data: Open Data, Crypto & Startups
 
-Hosted remote MCP server with 19 read-only tools for public business data. It reads government open-data portals, crypto market and Bitcoin chain data, Bank of Canada rates, startup launches and SourceForge software listings through our own Apify Actors. No source account, login or API key is needed.
+Hosted remote MCP server with 20 read-only tools for public business data. It reads government open-data portals, crypto market and Bitcoin chain data, Bank of Canada rates, startup launches and SourceForge software listings through our own Apify Actors. No source account, login or API key is needed.
 
 Server page: https://mcpize.com/mcp/business-open-data-crypto
 
@@ -20,7 +20,7 @@ Any MCP client that supports Streamable HTTP can use the endpoint:
 }
 ```
 
-Get a free MCPize key on the server page (Free 50 calls/month, Pro $9 for 1,234 calls, Business $29 for 3,977 calls). Keyless x402 pay-per-call is also available at $0.01 USDC on Base per tool call: a call without an API key returns an HTTP 402 payment challenge.
+Get a free MCPize key on the server page (Free 50 calls/month, Pro $9 for 4,285 calls, Business $29 for 13,809 calls). Keyless x402 pay-per-call is also available at $0.01 USDC on Base per tool call: a call without an API key returns an HTTP 402 payment challenge.
 
 Gemini CLI users can also install the extension:
 
@@ -30,7 +30,7 @@ gemini extensions install https://github.com/benthepythondev00/business-open-dat
 
 ## Tools
 
-- Crypto: `get_crypto_fear_greed_now`, `get_crypto_fear_greed_history` (1-50 days, default 30, newest first; fields: value, value_classification, timestamp, time_until_update, source, scraped_at), `get_binance_ticker`, `get_bitstamp_ticker`.
+- Crypto: `get_crypto_fear_greed_now`, `get_crypto_fear_greed_history` (1-50 days, default 30, newest first; fields: value, value_classification, timestamp, time_until_update, source, scraped_at), `get_binance_ticker`, `get_bitstamp_ticker`, `get_blockchain_tickers` (Blockchain.com fiat ticker currency codes for 14 currencies in one row; not prices).
 - Bitcoin chain: `get_bitcoin_network_stats`, `get_blockchair_bitcoin_stats`, `get_bitcoin_chain_tip`, `get_latest_bitcoin_blocks` (up to 10 blocks).
 - Rates: `get_bank_of_canada_series` (FXUSDCAD, FXEURCAD, FXGBPCAD and other Valet series).
 - Open data search: `search_arcgis_hub_datasets`, `search_australia_open_data`.
@@ -45,6 +45,7 @@ gemini extensions install https://github.com/benthepythondev00/business-open-dat
 - "Give me the last 5 EUR to CAD rates from the Bank of Canada."
 - "Which AI startups launched on BetaList this week?"
 - "Find CRM software listed on SourceForge with vendor, rating and review count."
+- "What fiat currency codes does the Blockchain.com ticker feed include?"
 
 ## Limits
 
